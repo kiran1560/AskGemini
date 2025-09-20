@@ -1,0 +1,101 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <title>Ask AI</title>
+  <style>
+    /* Body gradient background */
+    body {
+      margin: 0;
+      font-family: Arial, sans-serif;
+      height: 100vh;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      align-items: center;
+      background: linear-gradient(135deg, #ff9a9e, #ffffff); /* pink to yellow gradient */
+      color: #000;
+    }
+
+    h2 {
+      margin-bottom: 20px;
+      font-size: 28px;
+    }
+
+    /* Input box styling */
+    #question {
+      width: 300px;
+      padding: 12px;
+      font-size: 16px;
+      border: none;
+      outline: none;
+      border-radius: 5px;
+      margin-bottom: 15px;
+    }
+
+    /* Ask button styling */
+    button {
+      padding: 12px 25px;
+      border: none;
+      border-radius: 5px;
+      font-size: 16px;
+      font-weight: bold;
+      cursor: pointer;
+      background-color: hotpink;
+      color: #fff;
+      transition: background-color 0.3s;
+    }
+
+ h2 {
+      font-family: "Brush Script MT", cursive; /* Curvy/cursive font */
+      font-size: 74px;
+      font-weight: bold;
+      color: rgb(255, 4, 121);
+      text-shadow: #ffffff;
+ 
+    }
+    button:hover {
+      background-color: #ffb6c1; /* baby pink on hover */
+    }
+
+    button:active {
+      background-color: #ff69b4; /* slightly darker hot pink when clicked */
+    }
+
+    /* Answer paragraph styling */
+    #answer {
+      margin-top: 20px;
+      padding: 12px;
+      width: 300px;
+      min-height: 50px;
+      background-color: rgba(255, 255, 255, 0.6);
+      border-radius: 5px;
+      color: #000;
+    }
+  </style>
+</head>
+<body>
+  <h2>Ask  Gemini</h2>
+  <input id="question" type="text" placeholder="Enter your question" />
+  <button onclick="askAI()">Ask</button>
+  <p id="answer"></p>
+
+
+
+  <script>
+    async function askAI() {
+      const question = document.getElementById("question").value;
+      try {
+        const res = await fetch("/ask", {
+          method: "POST",
+          headers: { "Content-Type": "application/json" },
+          body: JSON.stringify({ question })
+        });
+        const data = await res.json();
+        document.getElementById("answer").innerText = data.answer;
+      } catch (err) {
+        document.getElementById("answer").innerText = "Error: " + err.message;
+      }
+    }
+  </script>
+</body>
+</html>

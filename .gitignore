@@ -1,0 +1,12 @@
+# Ignore node_modules directory
+node_modules/
+
+# Ignore environment variable files
+.env
+.env.*
+
+# Existing rule (if needed)
+node_
+
+# Optional: Ignore log files
+*.log
